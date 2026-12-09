@@ -4,151 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دعوة زفاف كريم ورحمة</title>
-<meta name="claude:search" content="An interactive Arabic wedding invitation page in ivory and antique gold. The guest opens a sealed envelope, then scrolls through the Quran verse, the couple's names in calligraphy, the date, time and venue with a map link, a live countdown and a closing blessing. Looks like a printed gold-foil invitation card with drifting gold sparkles.">
+<meta name="claude:search" content="An interactive Arabic wedding invitation page with rose-striped curtains, an illustrated floral card, falling petals and fluttering butterflies. Guests scroll through a Quran verse, the couple's names in calligraphy, the date, time and venue with a map link, a live countdown, wishes for the couple and a closing blessing.">
+<meta property="og:title" content="دعوة زفاف كريم ورحمة">
+<meta property="og:description" content="السبت ١٢ ديسمبر ٢٠٢٦ · قاعة ريفيرا · بحضوركم تكتمل فرحتنا">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, formal, celebratory; few hues, lots of air.
-   IDEA: a gold-foil printed invitation that arrives sealed in an envelope.
-   PICTURE: the envelope with a wax seal, then the card itself with double gold frame.
-   COLOUR and TYPE: ivory ground, antique gold, deep coffee ink; Aref Ruqaa names, Amiri text.
-   LAYOUT: one centred column of cards; each section rises in as you scroll. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f7f1e6,#17110a);--paper:light-dark(#fdf9f2,#221a10);
-  --ink:light-dark(#3a2c1a,#f1e6d2);--soft:light-dark(#7a6545,#c8b48f);
-  --gold:light-dark(#a8823f,#d8b46a);--gold2:light-dark(#d9b873,#f3d999);--deep:light-dark(#6e5428,#b8924c);
-  --line:light-dark(#cdb07a,#7a6034);--shadow:light-dark(rgba(110,84,40,.18),rgba(0,0,0,.5))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: tender, festive, soft; rose and blush with a touch of leaf green.
+   IDEA: an illustrated wedding card hung in front of rose-striped curtains, petals drifting.
+   PICTURE: the framed floral card in the hero: curtain, climbing vine, flower bush, the couple's names.
+   COLOUR and TYPE: rose stripes, blush to peach to cream ground, rose ink, olive green; Aref Ruqaa Ink names, Amiri verses, Tajawal labels.
+   LAYOUT: full-screen striped hero, then one centred column of soft cards that rise in on scroll. */
+:root{color-scheme:light;
+  --rose:#b13d55;--rose2:#c9566c;--rose3:#e08390;--blush:#fbe2dc;--peach:#fde5cd;--cream:#fdf0cf;
+  --ink:#4a2a2e;--soft:#8b6a6c;--green:#7c8a3c;--card:#fffaf6;--shadow:rgba(150,60,75,.18)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 Amiri,"Times New Roman",serif;overflow-x:clip;
-  background-image:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--gold2) 18%,transparent),transparent 45%),radial-gradient(circle at 85% 80%,color-mix(in srgb,var(--gold2) 14%,transparent),transparent 50%);background-attachment:fixed}
-body.locked{overflow:hidden}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+body{margin:0;color:var(--ink);font:17px/1.8 Tajawal,system-ui,sans-serif;overflow-x:clip;
+  background:linear-gradient(180deg,var(--blush) 0%,#fce4d6 35%,var(--peach) 65%,var(--cream) 100%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 .en{font-family:"Cormorant Garamond",serif;font-style:italic;direction:ltr;color:var(--soft)}
 
-/* ---------- envelope intro ---------- */
-#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--bg);transition:opacity .9s ease,visibility .9s}
-#intro.gone{opacity:0;visibility:hidden}
-.env-wrap{display:grid;justify-items:center;gap:28px;padding:20px}
-.env{position:relative;width:min(340px,84vw);aspect-ratio:1.45;cursor:pointer;perspective:900px;border:0;background:none;padding:0;filter:drop-shadow(0 18px 30px var(--shadow))}
-.env:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:6px}
-.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#efe2c8,#e2cfa9);border-radius:6px}
-.env .letter{position:absolute;inset:8% 7% 10%;background:var(--paper);border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;font:700 28px "Aref Ruqaa",serif;color:var(--gold);transition:transform 1s cubic-bezier(.3,.7,.2,1) .5s}
-.env .pocket{position:absolute;inset:0;background:linear-gradient(200deg,#e8d7b6,#dcc59b);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px}
-.env .flap{position:absolute;inset:0 0 auto;height:62%;background:linear-gradient(180deg,#e5d2ad,#d6bd8e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:3}
-.seal{position:absolute;left:50%;top:62%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;z-index:4;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#d9a95b,#9c6d2a 60%,#7a5220);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.12);
-  font:700 22px/1 "Aref Ruqaa",serif;color:#fbecc8;transition:transform .5s,opacity .5s}
-.env.open .flap{transform:rotateX(180deg);z-index:0}
-.env.open .seal{transform:scale(1.4);opacity:0}
-.env.open .letter{transform:translateY(-55%)}
-.hint{color:var(--soft);font-size:19px;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;justify-items:center;align-content:center;gap:clamp(14px,3vh,26px);padding:32px 16px 110px;
+  background:repeating-linear-gradient(90deg,var(--rose) 0 34px,var(--rose2) 34px 52px,var(--rose3) 52px 62px,var(--rose2) 62px 80px);}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 20%,transparent 80%,rgba(0,0,0,.08))}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--blush))}
+.hero>*{position:relative;z-index:1}
+.bism{font:400 clamp(28px,6vw,40px)/1.4 Amiri,serif;color:#fff5ef;text-shadow:0 2px 12px rgba(90,10,30,.35);margin:0}
+.frame{width:min(360px,82vw);aspect-ratio:3/4;background:#fff8f4;border-radius:18px;padding:12px;box-shadow:0 30px 60px -20px rgba(70,0,20,.55);transition:transform .25s ease-out;will-change:transform}
+.frame svg{width:100%;height:100%;display:block;border-radius:8px}
+.cue{display:inline-grid;justify-items:center;padding:12px 30px 6px;border-radius:999px;background:#fff8f4;color:var(--rose);text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 10px 24px -10px rgba(70,0,20,.5);min-height:44px}
+.cue svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
 
-/* ---------- sections ---------- */
-main{position:relative;z-index:6;max-width:640px;margin:0 auto;padding:0 16px 40px}
-section{padding:clamp(40px,8vh,80px) 0;text-align:center}
-.card{position:relative;background:var(--paper);padding:clamp(34px,7vw,60px) clamp(22px,6vw,50px);box-shadow:0 20px 50px -20px var(--shadow);border-radius:4px}
-.card::before,.card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--line)}
-.card::before{inset:12px}.card::after{inset:18px;opacity:.6}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+/* ---------- body ---------- */
+main{max-width:620px;margin:0 auto;padding:0 16px 30px}
+section{padding:clamp(44px,9vh,90px) 0;text-align:center}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
-.bism{font-size:clamp(24px,5vw,30px);color:var(--gold);margin:0 0 14px}
-.verse{font-size:clamp(18px,4vw,22px);line-height:2.1;margin:0}
-.verse span{opacity:0;transition:opacity .5s}
-.in .verse span{opacity:1}
-.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto;color:var(--gold)}
-.divider::before,.divider::after{content:"";height:1px;width:min(120px,28vw);background:linear-gradient(90deg,transparent,var(--gold))}
-.divider::after{transform:scaleX(-1)}
-.lead{font-size:clamp(19px,4.2vw,23px);margin:0}
-.names{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 clamp(14px,4vw,30px);margin:18px 0 6px;font-family:"Aref Ruqaa",serif;line-height:1.3}
-.name{font-size:clamp(52px,14vw,92px);font-weight:700;background:linear-gradient(100deg,var(--deep) 0%,var(--gold) 30%,var(--gold2) 50%,var(--gold) 70%,var(--deep) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite}
-.name small{font-size:.32em;-webkit-text-fill-color:var(--gold);margin-inline-end:4px}
-.and{font-size:clamp(30px,7vw,44px);color:var(--gold)}
-@keyframes foil{to{background-position:-250% 0}}
-.names-en{font-size:22px;margin:0}
-.scroll-cue{display:inline-grid;justify-items:center;margin-top:34px;color:var(--soft);text-decoration:none;font-size:16px}
-.scroll-cue svg{animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-
-h2{font:700 clamp(30px,6vw,40px)/1.2 "Aref Ruqaa",serif;color:var(--gold);margin:0 0 22px}
-.details{display:grid;gap:14px}
-.row{display:flex;align-items:center;gap:16px;text-align:start;background:var(--paper);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:14px;padding:16px 20px;box-shadow:0 10px 26px -18px var(--shadow);transition:transform .3s,box-shadow .3s}
-.row:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px var(--shadow)}
-.ico{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold2) 22%,transparent);color:var(--deep)}
-.row b{display:block;font-size:22px;line-height:1.4}
-.row .lbl{font-size:15px;color:var(--soft)}
+.orn{display:block;margin:0 auto 10px;width:120px;height:28px}
+.label{color:var(--rose);font-weight:500;font-size:16px;margin:0 0 14px}
+.verse{font:400 clamp(22px,5vw,30px)/2.1 Amiri,serif;margin:0}
+.src{color:var(--rose);font-size:14px;margin-top:6px}
+.card{position:relative;background:var(--card);border-radius:22px;padding:clamp(30px,6vw,48px) clamp(20px,5vw,40px);box-shadow:0 24px 50px -22px var(--shadow)}
+.card::before{content:"";position:absolute;inset:10px;border:1.5px dotted var(--rose3);border-radius:16px;pointer-events:none}
+.with{margin:0;color:var(--soft)}
+.names{font:700 clamp(50px,13vw,80px)/1.35 "Aref Ruqaa Ink","Aref Ruqaa",serif;color:var(--rose);margin:8px 0 0}
+.names .w{color:var(--green);font-size:.75em}
+.names-en{font-size:clamp(24px,5vw,30px);margin:0 0 12px}
+.invite{font-weight:700;font-size:19px;margin:0}
+h2{font:700 clamp(28px,6vw,36px)/1.3 "Aref Ruqaa Ink","Aref Ruqaa",serif;color:var(--rose);margin:0 0 22px}
+.rows{display:grid;gap:14px}
+.row{display:flex;align-items:center;gap:16px;text-align:start;background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 16px 34px -22px var(--shadow);border-inline-end:5px solid var(--rose3);transition:transform .3s}
+.row:hover{transform:translateY(-3px)}
+.ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#fbe1e3;color:var(--rose)}
+.row .lbl{font-size:14px;color:var(--soft);display:block}
+.row b{display:block;font-size:20px;line-height:1.5}
 .row .en{font-size:16px;display:block}
-.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:999px;font:700 17px Amiri,serif;text-decoration:none;cursor:pointer;border:1px solid var(--deep);transition:transform .2s,background .2s}
-.btn.solid{background:var(--deep);color:#fdf6e6}
-.btn.ghost{background:transparent;color:var(--deep)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:999px;font:700 16px Tajawal,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--rose);transition:transform .2s}
+.btn.solid{background:var(--rose);color:#fff}
+.btn.ghost{background:var(--card);color:var(--rose)}
 .btn:hover{transform:translateY(-2px)}
-.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,14px);direction:rtl}
-.cell{background:linear-gradient(160deg,var(--gold),var(--deep));color:#fff8e8;border-radius:14px;padding:16px 4px 10px;box-shadow:0 12px 24px -14px var(--shadow)}
-.cell b{display:block;font:700 clamp(28px,8vw,42px)/1 "Cormorant Garamond",serif;font-style:normal;font-variant-numeric:tabular-nums}
-.cell span{font-size:15px;opacity:.9}
-.done{font:700 30px "Aref Ruqaa",serif;color:var(--gold)}
-
-.wish{margin-top:20px;min-height:3.6em;font-size:21px;color:var(--deep);transition:opacity .4s}
-.closing .big{font:700 clamp(34px,8vw,52px)/1.5 "Aref Ruqaa",serif;color:var(--gold);margin:0}
-.closing .dua{font-size:clamp(19px,4.4vw,23px);margin:14px 0 0}
-footer{text-align:center;padding:10px 0 40px;font-size:18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.verse span{opacity:1}}
+.btn:focus-visible,.cue:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,16px)}
+.cell{background:linear-gradient(160deg,#d97a82,#c25f6b);color:#fff;border-radius:16px;padding:18px 4px 10px;box-shadow:0 14px 26px -14px var(--shadow)}
+.cell b{display:block;font:700 clamp(28px,8vw,42px)/1 Tajawal,sans-serif;font-variant-numeric:tabular-nums}
+.cell span{font-size:14px;opacity:.95}
+.done{font:700 32px "Aref Ruqaa Ink","Aref Ruqaa",serif;color:var(--rose)}
+.wish{min-height:3.4em;margin:18px 0 0;font:400 22px Amiri,serif;color:var(--rose);transition:opacity .35s}
+.closing .big{font:700 clamp(32px,8vw,46px)/1.6 "Aref Ruqaa Ink","Aref Ruqaa",serif;color:var(--rose);margin:0}
+.closing .dua{font:400 clamp(20px,4.6vw,24px)/1.9 Amiri,serif;color:#5d6b2a;margin:14px 0 0}
+footer{text-align:center;padding:4px 0 44px;font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-<body class="locked">
-
-<div id="intro" role="dialog" aria-label="افتح الدعوة">
-  <div class="env-wrap">
-    <button class="env" id="env" aria-label="افتح الظرف">
-      <span class="body"></span>
-      <span class="letter">دعوة</span>
-      <span class="pocket"></span>
-      <span class="flap"></span>
-      <span class="seal">ك ر</span>
-    </button>
-    <div class="hint">اضغط على الختم لفتح الدعوة</div>
-  </div>
-</div>
-
+<body>
 <canvas id="fx" aria-hidden="true"></canvas>
 
+<header class="hero">
+  <p class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <div class="frame" id="frame">
+    <svg id="art" viewBox="0 0 300 400" role="img" aria-label="كارت مرسوم بستارة وردي وفرع ورد وشجيرة زهور، ومكتوب عليه كريم ورحمة ١٢ ديسمبر ٢٠٢٦">
+      <defs>
+        <pattern id="st" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="28" height="10" fill="#c24d63"/><rect x="14" width="8" height="10" fill="#d66c7c"/><rect x="22" width="3" height="10" fill="#e797a0"/></pattern>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7d5ec"/><stop offset=".55" stop-color="#fbe3d6"/><stop offset="1" stop-color="#fbe9b8"/></linearGradient>
+        <radialGradient id="glow" cx=".7" cy=".55" r=".6"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+        <path id="leaf" d="M0 0C4-6 12-7 16-4C12 1 5 3 0 0Z"/>
+        <g id="fl"><circle r="4" fill="#f6c6cf"/><circle r="4" cx="3" cy="2" fill="#f4b3c0"/><circle r="4" cx="-2" cy="3" fill="#fadbe0"/><circle r="1.8" cx=".5" cy="1.6" fill="#e8a33c"/></g>
+        <g id="fw"><circle r="3.4" fill="#fffaf2"/><circle r="3.2" cx="2.6" cy="1.8" fill="#fbefe6"/><circle r="1.5" cx=".9" cy="1" fill="#f0c04f"/></g>
+      </defs>
+      <rect width="300" height="400" fill="url(#sky)"/>
+      <rect width="300" height="400" fill="url(#glow)"/>
+      <rect x="0" y="0" width="150" height="270" fill="url(#st)"/>
+      <path d="M150 0V270" stroke="#a83a50" stroke-width="2"/>
+      <g fill="#fff" opacity=".85" id="dots"></g>
+      <g id="vine"></g>
+      <g font-family="'Aref Ruqaa Ink','Aref Ruqaa',serif" text-anchor="middle">
+        <text x="222" y="150" font-size="30" font-weight="700" fill="#b13d55">كريم <tspan fill="#7c8a3c" font-size="22">و</tspan> رحمة</text>
+        <text x="222" y="180" font-size="17" fill="#9a3a4e" font-family="Amiri,serif" font-weight="700" direction="ltr">12 . 12 . 2026</text>
+        <text x="222" y="204" font-size="12" fill="#8b5a60" font-family="Amiri,serif">بكم اكتملت فرحتنا</text>
+        <text x="222" y="222" font-size="12" fill="#8b5a60" font-family="Amiri,serif">وبحضوركم ازدانت ليلتنا</text>
+      </g>
+      <g id="bush"></g>
+    </svg>
+  </div>
+  <a class="cue" href="#verse">انزل لتفاصيل الدعوة
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></a>
+</header>
+
 <main>
-  <section id="top">
+  <section id="verse" class="reveal">
+    <svg class="orn" viewBox="0 0 120 28" aria-hidden="true"><path d="M8 14H50M70 14H112" stroke="#c9566c" stroke-width="1.2"/><use href="#leaf" fill="#7c8a3c" transform="translate(52 14) rotate(200) scale(.9)"/><use href="#leaf" fill="#7c8a3c" transform="translate(68 14) rotate(-20) scale(.9)"/><circle cx="60" cy="14" r="4.5" fill="#e08390"/><circle cx="60" cy="14" r="1.8" fill="#fff"/></svg>
+    <p class="label">قال الله تعالى</p>
+    <p class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+    <p class="src">سورة الروم · الآية ٢١</p>
+  </section>
+
+  <section>
     <div class="card reveal">
-      <p class="bism">بسم الله الرحمن الرحيم</p>
-      <p class="verse" id="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
-      <div class="divider">◇</div>
-      <p class="lead">يتشرفان بدعوتكم لحضور حفل زفافهما</p>
-      <div class="names">
-        <span class="name"><small>م/</small>كريم</span>
-        <span class="and">و</span>
-        <span class="name"><small>د/</small>رحمة</span>
-      </div>
+      <p class="with">بكل الحب</p>
+      <p class="with en">together with our families</p>
+      <p class="names">م/ كريم <span class="w">و</span> د/ رحمة</p>
       <p class="names-en en">Karim &amp; Rahma</p>
-      <a class="scroll-cue" href="#details">انزل لتفاصيل الدعوة
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+      <p class="invite">يتشرفان بدعوتكم لحضور حفل زفافهما</p>
+      <p class="with en">invite you to our wedding celebration</p>
     </div>
   </section>
 
   <section id="details">
-    <h2 class="reveal">تفاصيل الحفل</h2>
-    <p class="reveal" style="margin:-8px 0 22px">وذلك بمشيئة الله تعالى</p>
-    <div class="details">
+    <p class="label reveal">تفاصيل الحفل</p>
+    <div class="rows">
       <div class="row reveal">
-        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-        <div><span class="lbl">اليوم</span><b>السبت ١٢ ديسمبر ٢٠٢٦</b><span class="en">Saturday, 12 December 2026</span></div>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <div><span class="lbl">التاريخ</span><b>السبت ١٢ ديسمبر ٢٠٢٦</b><span class="en">Saturday, 12 December 2026</span></div>
       </div>
       <div class="row reveal">
-        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <div><span class="lbl">الموعد</span><b>من ٢ ظهرًا حتى ٦ مساءً</b><span class="en">2:00 PM – 6:00 PM</span></div>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><span class="lbl">الوقت</span><b>من ٢ ظهرًا إلى ٦ مساءً</b><span class="en">2:00 PM – 6:00 PM</span></div>
       </div>
       <div class="row reveal">
-        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
         <div><span class="lbl">المكان</span><b>قاعة ريفيرا</b><span class="en">Riviera Hall</span></div>
       </div>
     </div>
@@ -162,30 +159,34 @@ footer{text-align:center;padding:10px 0 40px;font-size:18px}
     </div>
   </section>
 
-  <section id="countdown">
-    <h2 class="reveal">باقي على الفرح</h2>
+  <section>
+    <p class="label reveal">باقي على الفرح</p>
     <div class="count reveal" id="count">
-      <div class="cell"><b id="d">00</b><span>يوم</span></div>
-      <div class="cell"><b id="h">00</b><span>ساعة</span></div>
-      <div class="cell"><b id="m">00</b><span>دقيقة</span></div>
-      <div class="cell"><b id="s">00</b><span>ثانية</span></div>
+      <div class="cell"><b id="d">٠٠</b><span>يوم</span></div>
+      <div class="cell"><b id="h">٠٠</b><span>ساعة</span></div>
+      <div class="cell"><b id="m">٠٠</b><span>دقيقة</span></div>
+      <div class="cell"><b id="s">٠٠</b><span>ثانية</span></div>
     </div>
     <p class="done" id="done" hidden>تم الفرح بحمد الله</p>
   </section>
 
-  <section id="bless">
+  <section class="reveal">
+    <p class="verse">﴿ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا ﴾</p>
+    <p class="src">سورة الفرقان · الآية ٧٤</p>
+  </section>
+
+  <section>
     <h2 class="reveal">ادعي للعروسين</h2>
     <button class="btn solid reveal" id="wishBtn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>
-      اضغط وابعت دعوة حلوة</button>
+      دوس وابعت دعوة حلوة</button>
     <p class="wish" id="wish" aria-live="polite"></p>
   </section>
 
   <section class="closing">
     <div class="card reveal">
       <p class="big">بحضوركم تكتمل فرحتنا</p>
-      <div class="divider">◇</div>
-      <p class="dua">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
+      <p class="dua">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
     </div>
   </section>
   <footer class="en">Thank you for being part of our celebration</footer>
@@ -194,66 +195,91 @@ footer{text-align:center;padding:10px 0 40px;font-size:18px}
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
-/* ---------- verse word-by-word ---------- */
-const verse = document.getElementById('verse');
-verse.innerHTML = verse.textContent.trim().split(/\s+/).map((w,i)=>`<span style="transition-delay:${i*0.12}s">${w}</span>`).join(' ');
+/* ---------- hero illustration: dots, vine, flower bush ---------- */
+const dots=document.getElementById('dots');
+let dh='';for(let y=10;y<265;y+=9)dh+=`<circle cx="8" cy="${y}" r="1.3"/><circle cx="143" cy="${y}" r="1.3"/>`;
+for(let x=16;x<140;x+=9)dh+=`<circle cx="${x}" cy="8" r="1.3"/>`;dots.innerHTML=dh;
+
+const greens=['#6f7d2f','#8a9a3e','#a3b053','#5d6b26'];
+let vh='<path d="M300 8C262 22 228 42 200 68S150 104 112 120" fill="none" stroke="#5d6b26" stroke-width="2.4"/>';
+for(let i=0;i<64;i++){const t=i/64,x=300-188*t+(rnd()-.5)*26,y=8+112*t-Math.sin(t*3.14)*10+(rnd()-.5)*22;
+  vh+=`<use href="#leaf" fill="${greens[rnd()*4|0]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*360)|0}) scale(${(.7+rnd()*.6).toFixed(2)})"/>`;
+  if(i%6===0)vh+=`<use href="#fw" transform="translate(${(x+4).toFixed(1)} ${(y+3).toFixed(1)}) scale(.8)"/>`;}
+document.getElementById('vine').innerHTML=vh;
+
+let bh='<path d="M0 400V300C30 260 80 250 120 262S200 250 240 285S300 330 300 340V400Z" fill="#5d6b26" opacity=".9"/>';
+for(let i=0;i<220;i++){const x=rnd()*300,y=255+rnd()*150;if(y<300-x*.15&&x>200)continue;
+  bh+=`<use href="#leaf" fill="${greens[rnd()*4|0]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*360)|0}) scale(${(.8+rnd()*.7).toFixed(2)})"/>`;}
+for(let i=0;i<90;i++){const x=rnd()*300,y=262+rnd()*135;
+  bh+=`<use href="${rnd()<.6?'#fl':'#fw'}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(.8+rnd()*.6).toFixed(2)})"/>`;}
+document.getElementById('bush').innerHTML=bh;
+
+/* ---------- tilt the framed card ---------- */
+const frame=document.getElementById('frame');
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  frame.addEventListener('mousemove',e=>{const r=frame.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    frame.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) scale(1.02)`});
+  frame.addEventListener('mouseleave',()=>frame.style.transform='');
+}
 
 /* ---------- reveal on scroll ---------- */
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* ---------- gold sparkles & petals ---------- */
-const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+/* ---------- petals & butterflies ---------- */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');
 let W=0,H=0,parts=[];
 const resize=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
-const ro = new ResizeObserver(resize); ro.observe(document.documentElement); resize();
-const golds=['#d9b873','#c9a05a','#f3d999','#b8924c','#ead8b0'];
-const mk=(x,y,burst)=>({x:x??Math.random()*W,y:y??-20,r:Math.random()*3+1.5,
-  vx:burst?(Math.random()-.5)*7:(Math.random()-.5)*.4,vy:burst?-(Math.random()*6+2):Math.random()*.6+.35,
-  a:Math.random()*6.28,va:(Math.random()-.5)*.05,c:golds[Math.random()*golds.length|0],
-  kind:Math.random()<.4?'petal':'spark',life:burst?140:1e9,g:burst?.12:0});
-for(let i=0;i<45;i++){const p=mk();p.y=Math.random()*H;parts.push(p)}
+const ro=new ResizeObserver(resize);ro.observe(document.documentElement);resize();
+const petalC=['#f4a7b3','#f8c4cc','#fff4ef','#ee8c9c','#fde2c4'];
+const mk=(x,y,burst)=>{const b=!burst&&Math.random()<.12;
+  return{x:x??Math.random()*W,y:y??-20,r:b?7+Math.random()*3:Math.random()*3+2.5,b,
+  vx:burst?(Math.random()-.5)*7:(Math.random()-.5)*.5,vy:burst?-(Math.random()*6+2):(b?.45:Math.random()*.7+.4),
+  a:Math.random()*6.28,va:(Math.random()-.5)*.04,f:Math.random()*6.28,c:petalC[Math.random()*5|0],
+  life:burst?150:1e9,g:burst?.13:0}};
+const N=Math.min(55,Math.round(W/18));
+for(let i=0;i<N;i++){const p=mk();p.y=Math.random()*H;parts.push(p)}
+function drawButterfly(p){
+  const s=Math.abs(Math.sin(p.f));p.f+=.18;
+  cx.fillStyle='rgba(255,255,255,.95)';cx.strokeStyle='rgba(176,61,85,.45)';cx.lineWidth=.8;
+  for(const d of[-1,1]){cx.save();cx.scale(d*(.25+.75*s),1);
+    cx.beginPath();cx.ellipse(p.r*.6,-p.r*.35,p.r*.7,p.r*.5,-.5,0,6.28);cx.fill();cx.stroke();
+    cx.beginPath();cx.ellipse(p.r*.5,p.r*.4,p.r*.45,p.r*.35,.5,0,6.28);cx.fill();cx.stroke();cx.restore()}
+  cx.fillStyle='#8b4a57';cx.fillRect(-.6,-p.r*.6,1.2,p.r*1.2);
+}
 function tick(){
   cx.clearRect(0,0,W,H);
   for(const p of parts){
-    p.vy+=p.g;p.x+=p.vx+Math.sin(p.a)*.3;p.y+=p.vy;p.a+=p.va;p.life--;
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,p.life/40)*.85;cx.fillStyle=p.c;
-    if(p.kind==='petal'){cx.beginPath();cx.ellipse(0,0,p.r*2.2,p.r,0,0,6.28);cx.fill()}
-    else{cx.beginPath();for(let k=0;k<4;k++){cx.rotate(1.5708);cx.lineTo(0,p.r*2.4);cx.lineTo(p.r*.5,p.r*.5)}cx.closePath();cx.fill()}
+    p.vy+=p.g;p.x+=p.vx+Math.sin(p.a)*(p.b?.9:.35);p.y+=p.vy;p.a+=p.va;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.globalAlpha=Math.min(1,p.life/40)*.9;
+    if(p.b){cx.rotate(Math.sin(p.a)*.4);drawButterfly(p)}
+    else{cx.rotate(p.a);cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.r*1.5,p.r*.75,0,0,6.28);cx.fill()}
     cx.restore();
   }
-  parts=parts.filter(p=>p.life>0&&p.y<H+30);
-  while(parts.filter(p=>p.life>1e8).length<45)parts.push(mk());
+  parts=parts.filter(p=>p.life>0&&p.y<H+30&&p.x>-40&&p.x<W+40);
+  let live=0;for(const p of parts)if(p.life>1e8)live++;
+  for(;live<N;live++)parts.push(mk());
   requestAnimationFrame(tick);
 }
 if(!reduce)tick();
-const burst=(x,y,n=60)=>{if(reduce)return;for(let i=0;i<n;i++)parts.push(mk(x,y,true))};
+const burst=(x,y,n=55)=>{if(reduce)return;for(let i=0;i<n;i++)parts.push(mk(x,y,true))};
 
-/* ---------- envelope ---------- */
-const env=document.getElementById('env'), intro=document.getElementById('intro');
-env.addEventListener('click',()=>{
-  if(env.classList.contains('open'))return;
-  env.classList.add('open');
-  const r=env.getBoundingClientRect();
-  setTimeout(()=>burst(r.left+r.width/2,r.top+r.height*.6,90),300);
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked')},reduce?0:1700);
-});
-
-/* ---------- calendar link ---------- */
-const q=new URLSearchParams({action:'TEMPLATE',text:'زفاف كريم ورحمة',dates:'20261212T120000Z/20261212T160000Z',
-  details:'بحضوركم تكتمل فرحتنا',location:'قاعة ريفيرا'});
+/* ---------- calendar ---------- */
+const q=new URLSearchParams({action:'TEMPLATE',text:'زفاف كريم ورحمة',dates:'20261212T120000Z/20261212T160000Z',details:'بحضوركم تكتمل فرحتنا',location:'قاعة ريفيرا'});
 document.getElementById('cal').href='https://calendar.google.com/calendar/render?'+q;
 
-/* ---------- countdown (Cairo time, 2 PM) ---------- */
+/* ---------- countdown: Saturday 12 Dec 2026, 2 PM Cairo ---------- */
 const target=Date.parse('2026-12-12T14:00:00+02:00');
 const ar=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const els=['d','h','m','s'].map(id=>document.getElementById(id));
 function count(){
-  let t=Math.max(0,target-Date.now())/1000;
+  const t=Math.max(0,target-Date.now())/1000;
   if(t<=0){document.getElementById('count').hidden=true;document.getElementById('done').hidden=false;return}
-  const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),Math.floor(t%60)];
-  els.forEach((e,i)=>e.textContent=ar(v[i]));
+  [Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),Math.floor(t%60)].forEach((v,i)=>els[i].textContent=ar(v));
   setTimeout(count,1000);
 }
 count();
@@ -269,15 +295,6 @@ document.getElementById('wishBtn').addEventListener('click',e=>{
   setTimeout(()=>{wishEl.textContent='« '+wishes[wi]+' »';wishEl.style.opacity=1},reduce?0:250);
   const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top,50);
 });
-
-/* ---------- gentle tilt on the main card ---------- */
-const card=document.querySelector('#top .card');
-if(!reduce&&matchMedia('(hover:hover)').matches){
-  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    card.style.transform=`perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});
-  card.addEventListener('mouseleave',()=>card.style.transform='');
-}
 }
 </script>
 </body>
